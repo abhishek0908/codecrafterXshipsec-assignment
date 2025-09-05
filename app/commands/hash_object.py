@@ -28,21 +28,12 @@ class HashCreateCommand:
             folder = sha1_hex[:2]
             filename = sha1_hex[2:]
 
-            obj_dir = os.path.join(os.getcwd(), ".git", "objects",folder)
+            obj_dir = os.path.join(os.getcwd(), ".git", "objects", folder)
             obj_path = os.path.join(obj_dir, filename)
 
-            if os.path.exists(obj_path):
-                print(f"Object already exists: {obj_path}")
-                return sha1_hex
+            if not os.path.exists(obj_path):
+                os.makedirs(obj_dir, exist_ok=True)
+                compressed = zlib.compress(blob)
+                with open(obj_path, "wb") as f:
+                    f.write(compressed)
 
-            os.makedirs(obj_dir, exist_ok=True)
-
-            compressed = zlib.compress(blob)
-            with open(obj_path, "wb") as f:
-                f.write(compressed)
-
-            print(f"Object written to: {obj_path}")
-
-        return sha1_hex
-
-        
