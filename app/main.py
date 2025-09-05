@@ -18,7 +18,7 @@ def main():
         print("Initialized git directory")
     elif command == "cat-file":
         handleCatFileCommand()
-    elif command == "hash-objects":
+    elif command == "hash-object":
         handleCreateHashObject()
     else:
         raise RuntimeError(f"Unknown command #{command}")
