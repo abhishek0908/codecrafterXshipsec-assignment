@@ -37,8 +37,6 @@ def handleCreateHashObject():
         filePath = sys.argv[3]
     else:
         filePath = sys.argv[2]
-    print(flag,filePath)
-
     hash_create = HashCreateCommand(flag,filePath)
     hash_create.execute()
 if __name__ == "__main__":
