@@ -22,7 +22,7 @@ class HashCreateCommand:
         # 4) calculate hash of blon
         sha1_hex = hashlib.sha1(blob).hexdigest()
         # flag if write is present
-        if self.flag == 'w':
+        if self.flag == '-w':
             folder = sha1_hex[:2]
             filename = sha1_hex[2:]
 
