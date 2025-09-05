@@ -17,7 +17,6 @@ def main():
         print("Initialized git directory")
     elif command == "cat-file":
         handleCatFileCommand()
-        print(command)
     else:
         raise RuntimeError(f"Unknown command #{command}")
 def handleCatFileCommand():
