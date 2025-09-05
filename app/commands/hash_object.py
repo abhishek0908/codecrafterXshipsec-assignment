@@ -21,8 +21,6 @@ class HashCreateCommand:
 
         # 4) calculate hash of blon
         sha1_hex = hashlib.sha1(blob).hexdigest()
-        print(sha1_hex)
-
         # flag if write is present
         if self.flag == 'w':
             folder = sha1_hex[:2]
@@ -37,3 +35,4 @@ class HashCreateCommand:
                 with open(obj_path, "wb") as f:
                     f.write(compressed)
 
+        print(sha1_hex)
