@@ -21,4 +21,4 @@ class CatFileCommand:
 
             header, content = decompressed_data.split(b"\x00", 1)
 
-            print(content.decode("utf-8", errors="replace"))
+            print(content.decode("utf-8", errors="replace"),end="")
