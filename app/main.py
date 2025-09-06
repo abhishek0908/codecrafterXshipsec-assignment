@@ -2,6 +2,7 @@ import sys
 import os
 from app.commands.cat_file import CatFileCommand
 from app.commands.hash_object import HashCreateCommand
+from app.commands.read_tree import TreeReadCommand
 def main():
     # You can use print statements as follows for debugging, they'll be visible when running tests.
     print("Logs from your program will appear here!", file=sys.stderr)
@@ -20,6 +21,9 @@ def main():
         handleCatFileCommand()
     elif command == "hash-object":
         handleCreateHashObject()
+    elif command == 'ls-tree':
+        handleTreeRead()
+        pass
     else:
         raise RuntimeError(f"Unknown command #{command}")
 def handleCatFileCommand():
@@ -39,5 +43,17 @@ def handleCreateHashObject():
         filePath = sys.argv[2]
     hash_create = HashCreateCommand(flag,filePath)
     hash_create.execute()
+
+def handleTreeRead():
+    flag = None
+    hashValue = None
+    lenOfArgv = len(sys.argv)
+    if(lenOfArgv>3):
+        flag = sys.argv[2]
+        hashValue = sys.argv[3]
+    else:
+        hashValue = sys.argv[2]
+    read_tree = TreeReadCommand(flag,hashValue)
+    read_tree.execute()
 if __name__ == "__main__":
     main()
