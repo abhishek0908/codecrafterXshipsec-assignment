@@ -31,4 +31,4 @@ class TreeReadCommand:
             sha_start = name_end + 1
             i = sha_start + 20  
 
-            print(filename)
+            print(filename) 
