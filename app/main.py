@@ -70,7 +70,6 @@ def handleCommitTree():
     treeSha = sys.argv[2]
     commitSha = sys.argv[4]
     commitMessage = sys.argv[6]
-    print(treeSha,commitSha,commitMessage)
     commit_tree = CommitTreeCommand(treeSha,commitSha,commitMessage)
     commit_tree.execute()
 if __name__ == "__main__":
