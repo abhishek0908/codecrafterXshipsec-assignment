@@ -4,6 +4,7 @@ from app.commands.cat_file import CatFileCommand
 from app.commands.hash_object import HashCreateCommand
 from app.commands.read_tree import TreeReadCommand
 from app.commands.write_tree import WriteTreeCommand
+from app.commands.commit_tree import CommitTreeCommand
 def main():
     # You can use print statements as follows for debugging, they'll be visible when running tests.
     print("Logs from your program will appear here!", file=sys.stderr)
@@ -27,6 +28,8 @@ def main():
     elif command == 'write-tree':
         handleWriteTree()
         pass
+    elif command == 'commit-tree':
+        handleCommitTree()
     else:
         raise RuntimeError(f"Unknown command #{command}")
 def handleCatFileCommand():
@@ -62,5 +65,13 @@ def handleTreeRead():
 def handleWriteTree():
     write_tree = WriteTreeCommand()
     write_tree.execute()
+
+def handleCommitTree():
+    treeSha = sys.argv[2]
+    commitSha = sys.argv[4]
+    commitMessage = sys.argv[6]
+    print(treeSha,commitSha,commitMessage)
+    commit_tree = CommitTreeCommand(treeSha,commitSha,commitMessage)
+    commit_tree.execute()
 if __name__ == "__main__":
     main()
